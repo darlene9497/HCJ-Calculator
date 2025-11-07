@@ -1,0 +1,11 @@
+@import url(/global.css);
+
+:root {
+    --primary-color: #4e89f6;
+    --gray-bg-color: #f2f3f7;
+    --light-bg-color: #fbfbfb;
+}
+
+body {
+    font-family: "Rubik", sans-serif;
+}
