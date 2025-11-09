@@ -6,6 +6,14 @@ const keys = document.getElementById("keys")
 const displayInput = document.getElementById("input-display")
 const displayOutput = document.getElementById("output-display")
 
+const historyBtn = document.querySelector('.main-container__header--right img[src*="history"]');
+const themeToggle = document.querySelector('.theme-toggle');
+const darkIcon = document.getElementById('dark-icon');
+const lightIcon = document.getElementById('light-icon');
+
+let currentMode = 'standard'
+let historyItems = JSON.parse(localStorage.getItem('calc_history') || '[]')
+
 // dropdown content visibility
 arrowDown.addEventListener("click", () => {
     arrowDown.style.display = "none" // hide the arrow down
@@ -37,9 +45,12 @@ for (let key of keys.querySelectorAll("button")) {
             displayInput.innerHTML = cleanInput(input);
         } else if (value === "=") {
             try {
-                let result = eval(input)
-                displayOutput.innerHTML = cleanOutput(result)
+                console.log("Input before calculation:", input);
+                let result = eval(input, currentMode);
+                displayOutput.innerHTML = cleanOutput(result);
+                saveToHistory(input, result);  // save to history when calculation succeeds
             } catch (e) {
+                console.error("Calculation error:", e);
                 displayOutput.innerHTML = "Error"
             }
         } else if (value === "negate") {
@@ -117,5 +128,66 @@ function validateInput (value) {
     if (operators.includes(value) && operators.includes(lastChar)) {
         return false
     }
+
+    // handle percent calculations
+    if (value === '%') {
+        if (!isNaN(parseFloat(input))) {
+            input = String(parseFloat(input) / 100)
+            return false
+        }
+    }
     return true
 }
+
+
+// history handling
+function saveToHistory(input, result) {
+    historyItems.unshift({ input, result, mode: currentMode, timestamp: new Date().toISOString() })
+    historyItems = historyItems.slice(0, 10) // keep the last 10 items
+    localStorage.setItem('calc_history', JSON.stringify(historyItems))
+}
+
+historyBtn.addEventListener('click', () => {
+    const historyPanel = document.createElement('div');
+    historyPanel.className = 'history-panel';
+    historyPanel.innerHTML = `
+        <h3>History</h3>
+        ${historyItems.length ? historyItems.map(item => `
+            <div class="history-item">
+                <div>${item.input} = ${item.result}</div>
+                <small>${item.mode}</small>
+            </div>
+        `).join('') : '<p>No history yet</p>'}
+        <button class="clear-history">Clear History</button>
+    `;
+    
+    // remove existing panel if any
+    const existingPanel = document.querySelector('.history-panel');
+    if (existingPanel) {
+        existingPanel.remove();
+    } else {
+        document.querySelector('.main-container').appendChild(historyPanel);
+        
+        // clear history functionality
+        const clearBtn = historyPanel.querySelector('.clear-history');
+        clearBtn.addEventListener('click', () => {
+            historyItems = [];
+            localStorage.setItem('calc_history', '[]');
+            historyPanel.remove();
+        });
+    }
+});
+
+// theme toggle functionality
+themeToggle.addEventListener('click', () => {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+});
+
+// load saved theme on page load
+document.addEventListener('DOMContentLoaded', () => {
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+});
