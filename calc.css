@@ -18,14 +18,15 @@ body {
 }
 
 .main-container {
-    width: 23rem;
+    width: 24rem;
     height: 42rem;
-    border: 10px solid var(--primary-color);
+    border: 6px solid var(--primary-color);
     border-radius: 30px;
     box-shadow: 0 0 20px rgba(0,0,0,0.2);
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
 }
 
 .main-container__header {
@@ -51,8 +52,8 @@ body {
     display: flex;
     justify-content: space-between;
     padding: 0 1.25rem 1rem;
-    height: 30%;
-    display: flex;
+    min-height: 30%;
+    position: relative;
 }
 
 .main-container__display--drop-down {
@@ -62,6 +63,13 @@ body {
     justify-content: space-evenly;
     padding: 0 0.5rem;
     border-radius: 10px;
+    opacity: 0;
+    position: absolute;
+    height: 10rem;
+}
+
+.main-container__display--drop-down.show {
+    opacity: 1;
 }
 
 .main-container__display--drop-down p {
@@ -91,6 +99,11 @@ body {
     align-items: flex-end;
     flex-direction: column;
     gap: 10px;
+    min-width: 0;
+    padding-left: 20rem;
+    box-sizing: border-box;
+    text-align: right;
+    overflow: hidden;
 }
 
 .main-container__display--input-display {
@@ -124,11 +137,15 @@ body {
     border: none;
     font-size: 1.5rem;
     background-color: var(--white-color);
-    border-radius: 30px;
+    border-radius: 50%;
     box-shadow: 0 2px 3px rgba(0,0,0,0.1);
     cursor: pointer;
     transition: background-color 0.2s ease;
     font-weight: 600;
+}
+
+.main-container__calc button:hover {
+    box-shadow: inset 0px 0px 8px rgba(0, 0, 0, 0.2);
 }
 
 .main-container__calc button:first-of-type {
@@ -150,4 +167,10 @@ body {
 
 .main-container__calc img:not(.backspace-btn) {
     height: 20px;
+}
+
+@media screen and (max-width: 480px) {
+    .main-container {
+        border: none;
+    }
 }

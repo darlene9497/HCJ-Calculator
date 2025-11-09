@@ -25,7 +25,7 @@
             </div>
         </div>
         <div class="main-container__display">
-            <div class="main-container__display--drop-down">
+            <div class="main-container__display--drop-down" id="dropdown">
                 <p>
                     <span>
                         <img src="/assets/dollar-currency-symbol.png" alt="dollar-currency-symbol">
@@ -52,49 +52,47 @@
                 </p>
             </div>
             <div class="main-container__display--io">
-                <div class="main-container__display--input-display" id="input-display">
-                    1900 <span>+</span> 1900
-                </div>
-                <div class="main-container__display--output-display" id="output-display">
-                    3800
-                </div>
+                <div class="main-container__display--input-display" id="input-display"></div>
+                <div class="main-container__display--output-display" id="output-display"></div>
             </div>
         </div>
-        <div class="main-container__calc">
-            <button>AC</button>
-            <button>
+        <div class="main-container__calc" id="keys">
+            <button data-key="clear">
+                AC
+            </button>
+            <button data-key="negate">
                 <img src="/assets/mathematical-basic-signs-of-plus-and-minus-with-a-slash.png" alt="mathematical-basic-signs-of-plus-and-minus-with-a-slash">
             </button>
-            <button>
+            <button data-key="%">
                 <img src="/assets/percent.png" alt="percent">
             </button>
-            <button>
+            <button data-key="/">
                 <img src="/assets/divide.png" alt="divide">
             </button>
-            <button>7</button>
-            <button>8</button>
-            <button>9</button>
-            <button>
+            <button data-key="7">7</button>
+            <button data-key="8">8</button>
+            <button data-key="9">9</button>
+            <button data-key="*">
                 <img src="/assets/multiply-mathematical-sign.png" alt="multiply-mathematical-sign">
             </button>
-            <button>4</button>
-            <button>5</button>
-            <button>6</button>
-            <button>
+            <button data-key="4">4</button>
+            <button data-key="5">5</button>
+            <button data-key="6">6</button>
+            <button data-key="-">
                 <img src="/assets/minus-sign.png" alt="minus sign">
             </button>
-            <button>1</button>
-            <button>2</button>
-            <button>3</button>
-            <button>
+            <button data-key="1">1</button>
+            <button data-key="2">2</button>
+            <button data-key="3">3</button>
+            <button data-key="+">
                 <img src="/assets/plus.png" alt="plus sign">
             </button>
-            <button>0</button>
-            <button>.</button>
-            <button>
+            <button data-key="0">0</button>
+            <button data-key=".">.</button>
+            <button data-key="backspace">
                 <img src="/assets/backspace.png" alt="backspace" class="backspace-btn">
             </button>
-            <button>
+            <button data-key="=">
                 <img src="/assets/equal.png" alt="equal sign">
             </button>
         </div>
