@@ -6,7 +6,7 @@ const keys = document.getElementById("keys")
 const displayInput = document.getElementById("input-display")
 const displayOutput = document.getElementById("output-display")
 
-const historyBtn = document.querySelector('.main-container__header--right img[src*="history"]');
+const historyBtn = document.getElementById("history-btn");
 const themeToggle = document.querySelector('.theme-toggle');
 const darkIcon = document.getElementById('dark-icon');
 const lightIcon = document.getElementById('light-icon');
