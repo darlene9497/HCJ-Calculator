@@ -46,7 +46,7 @@ for (let key of keys.querySelectorAll("button")) {
         } else if (value === "=") {
             try {
                 console.log("Input before calculation:", input);
-                let result = eval(input, currentMode);
+                let result = math.evaluate(input);
                 displayOutput.innerHTML = cleanOutput(result);
                 saveToHistory(input, result);  // save to history when calculation succeeds
             } catch (e) {
@@ -142,7 +142,7 @@ function validateInput (value) {
 
 // history handling
 function saveToHistory(input, result) {
-    historyItems.unshift({ input, result, mode: currentMode, timestamp: new Date().toISOString() })
+    historyItems.unshift({ input, result, mode: currentMode })
     historyItems = historyItems.slice(0, 10) // keep the last 10 items
     localStorage.setItem('calc_history', JSON.stringify(historyItems))
 }
